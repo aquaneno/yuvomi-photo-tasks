@@ -50,5 +50,6 @@
   "attachmentFormat": "Yuvomi unterstützt dieses Originalformat nicht als Anhang. Wähle ein Foto im Format JPEG, PNG oder WebP.",
   "attachmentSize": "Das Originalfoto überschreitet die Dateigrößengrenze für Yuvomi-Dokumente.",
   "attachmentFailed": "Die Aufgabe ist gespeichert. Das Foto konnte nicht angehängt werden. Speichere erneut, um den Anhang erneut zu versuchen.",
-  "savedWithAttachment": "Mit Originalfoto gespeichert"
+  "savedWithAttachment": "Mit Originalfoto gespeichert",
+  "attachmentUploadTooLarge": "Die Aufgabe ist gespeichert. Yuvomi oder der vorgeschaltete Proxy hat das Originalfoto als zu groß abgelehnt. Nach einer Anpassung des Upload-Limits kannst du den Anhang erneut speichern."
 }

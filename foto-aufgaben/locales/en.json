@@ -50,5 +50,6 @@
   "attachmentFormat": "Yuvomi cannot attach this original format. Choose a JPEG, PNG or WebP photo.",
   "attachmentSize": "The original photo exceeds Yuvomi’s document size limit.",
   "attachmentFailed": "The task was saved. The photo could not be attached. Save again to retry the attachment.",
-  "savedWithAttachment": "Saved with original photo"
+  "savedWithAttachment": "Saved with original photo",
+  "attachmentUploadTooLarge": "The task was saved. Yuvomi or its reverse proxy rejected the original photo as too large. You can retry the attachment after adjusting the upload limit."
 }

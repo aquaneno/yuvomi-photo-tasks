@@ -379,7 +379,7 @@ export async function render(container, { signal }) {
       } catch (error) {
         if (signal.aborted) return;
         if (row.taskId) {
-          row.status.textContent = tr('attachmentFailed');
+          row.status.textContent = tr(error.status === 413 ? 'attachmentUploadTooLarge' : 'attachmentFailed');
           if ([401, 403, 429].includes(error.status)) break;
           continue;
         }

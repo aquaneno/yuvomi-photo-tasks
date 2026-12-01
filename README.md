@@ -4,7 +4,7 @@ Fotografiere einen Aufgabenzettel oder wähle ein vorhandenes Bild. Die Texterke
 
 ## Installation und Update
 
-Das Modul ist für **Yuvomi 2.93.0** gebaut.
+Foto-Aufgaben **1.2.1** wurde mit **Yuvomi 2.97.0** geprüft.
 
 1. Als Admin in Yuvomi **Einstellungen → Module → Eigenes Modul hinzufügen** öffnen.
 2. Das Installations-ZIP auswählen oder den [Modulordner auf GitHub](https://github.com/aquaneno/yuvomi-photo-tasks/tree/main/foto-aufgaben) angeben. Bei einem Update die Ersetzung von **Foto-Aufgaben** bestätigen.
@@ -21,7 +21,7 @@ Ab Version **1.1.0** kannst du nach erfolgreichem Update den alten OCR-Container
 3. Den Text korrigieren, eine Aufteilung wählen und **Vorschläge erstellen** antippen.
 4. Die Aufgaben prüfen. Bei Bedarf pro Aufgabe **Originalfoto anhängen** aktivieren und **Aufgaben speichern** wählen.
 
-Die Texterkennung läuft auf dem Gerät. Wenn du den Anhang auswählst, speichert Yuvomi die unveränderte Originaldatei zusätzlich als verknüpftes Dokument im Systemordner **Aufgaben**. Dafür brauchst du Schreibrechte für **Dokumente**. Die Freigabe des Dokuments entspricht beim Speichern der Sichtbarkeit und Zuweisung der Aufgabe. Spätere Änderungen der Aufgabe ändern die Dokumentfreigabe nicht. Unterstützte Bildformate für Anhänge sind JPEG, PNG und WebP innerhalb des Dateilimits deiner Yuvomi-Instanz. Die Erkennungsqualität hängt von Schärfe, Beleuchtung und Schrift ab. Bei Handschrift kannst du auf dem iPhone alternativ den Text mit **Live Text** kopieren und in das Modul einfügen.
+Die Texterkennung läuft auf dem Gerät. Wenn du den Anhang auswählst, speichert Yuvomi die unveränderte Originaldatei zusätzlich als verknüpftes Dokument im Systemordner **Aufgaben**. Dafür brauchst du Schreibrechte für **Dokumente**. Die Freigabe des Dokuments entspricht beim Speichern der Sichtbarkeit und Zuweisung der Aufgabe. Spätere Änderungen der Aufgabe ändern die Dokumentfreigabe nicht. Unterstützte Bildformate für Anhänge sind JPEG, PNG und WebP innerhalb des Dateilimits deiner Yuvomi-Instanz. Falls ein Reverse Proxy den Upload ablehnt, prüfe auch dessen Upload-Limit. Die Erkennungsqualität hängt von Schärfe, Beleuchtung und Schrift ab. Bei Handschrift kannst du auf dem iPhone alternativ den Text mit **Live Text** kopieren und in das Modul einfügen.
 
 ## OCR-Assets reproduzieren
 
