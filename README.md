@@ -1,10 +1,16 @@
 # Foto-Aufgaben für Yuvomi
 
-Fotografiere einen Aufgabenzettel oder wähle ein vorhandenes Bild. Die Texterkennung liest gedruckten deutschen und englischen Text direkt auf deinem Gerät. Du kannst den Text korrigieren und daraus eine Aufgabe mit vollständiger Beschreibung oder je eine Aufgabe pro Zeile erstellen. Titel, Beschreibung, Fälligkeit, Zuständigkeit und Sichtbarkeit lassen sich vor dem Speichern bearbeiten.
+Foto-Aufgaben ist ein eigenständiges Yuvomi-Modul zum schnellen Erfassen und Zuweisen von Aufgaben aus Handyfotos, etwa für Hausaufgaben, Notizzettel oder Checklisten.
+
+- **Foto und eigener Text ohne OCR:** Foto aufnehmen, Aufgabentext eingeben, Person auswählen und die Aufgabe direkt erstellen. Das Originalfoto wird automatisch als Anhang gespeichert.
+- **Texterkennung (OCR):** Gedruckten deutschen und englischen Text lokal im Browser erkennen, korrigieren und als einzelne Aufgabe oder als Liste mit einer Aufgabe je Zeile übernehmen.
+- **Aufgaben bearbeiten:** Titel, Beschreibung, Fälligkeit, Zuständigkeit und Sichtbarkeit vor dem Speichern der OCR-Vorschläge anpassen. Originalfotos lassen sich pro Aufgabe optional anhängen.
+
+Die Verarbeitung der Bilder für die Texterkennung erfolgt direkt auf dem Endgerät. Ein zusätzlicher OCR-Container oder externer Dienst ist nicht erforderlich.
 
 ## Installation und Update
 
-Foto-Aufgaben **1.2.1** wurde mit **Yuvomi 2.97.0** geprüft.
+Foto-Aufgaben **1.3.1** wurde mit **Yuvomi 2.99.0** geprüft.
 
 1. Als Admin in Yuvomi **Einstellungen → Module → Eigenes Modul hinzufügen** öffnen.
 2. Das Installations-ZIP auswählen oder den [Modulordner auf GitHub](https://github.com/aquaneno/yuvomi-photo-tasks/tree/main/foto-aufgaben) angeben. Bei einem Update die Ersetzung von **Foto-Aufgaben** bestätigen.
@@ -25,7 +31,7 @@ Für Aufgaben mit Texterkennung:
 3. Den Text korrigieren, eine Aufteilung wählen und **Vorschläge erstellen** antippen.
 4. Die Aufgaben prüfen. Bei Bedarf pro Aufgabe **Originalfoto anhängen** aktivieren und **Aufgaben speichern** wählen.
 
-Die Texterkennung läuft auf dem Gerät. Wenn du den Anhang auswählst, speichert Yuvomi die unveränderte Originaldatei zusätzlich als verknüpftes Dokument im Systemordner **Aufgaben**. Dafür brauchst du Schreibrechte für **Dokumente**. Die Freigabe des Dokuments entspricht beim Speichern der Sichtbarkeit und Zuweisung der Aufgabe. Spätere Änderungen der Aufgabe ändern die Dokumentfreigabe nicht. Unterstützte Bildformate für Anhänge sind JPEG, PNG und WebP innerhalb des Dateilimits deiner Yuvomi-Instanz. Falls ein Reverse Proxy den Upload ablehnt, prüfe auch dessen Upload-Limit. Die Erkennungsqualität hängt von Schärfe, Beleuchtung und Schrift ab. Bei Handschrift kannst du auf dem iPhone alternativ den Text mit **Live Text** kopieren und in das Modul einfügen.
+Wenn du im Direktmodus eine Aufgabe erstellst oder bei einem OCR-Vorschlag den Anhang auswählst, speichert Yuvomi die unveränderte Originaldatei zusätzlich als verknüpftes Dokument im Systemordner **Aufgaben**. Dafür brauchst du Schreibrechte für **Dokumente**. Die Freigabe des Dokuments entspricht beim Speichern der Sichtbarkeit und Zuweisung der Aufgabe. Spätere Änderungen der Aufgabe ändern die Dokumentfreigabe nicht. Unterstützte Bildformate für Anhänge sind JPEG, PNG und WebP innerhalb des Dateilimits deiner Yuvomi-Instanz. Falls ein Reverse Proxy den Upload ablehnt, prüfe auch dessen Upload-Limit. Die Erkennungsqualität hängt von Schärfe, Beleuchtung und Schrift ab. Bei Handschrift kannst du auf dem iPhone alternativ den Text mit **Live Text** kopieren und in das Modul einfügen.
 
 ## OCR-Assets reproduzieren
 
