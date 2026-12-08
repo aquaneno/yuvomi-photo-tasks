@@ -53,6 +53,13 @@ export async function render(container, { signal }) {
     <div class="page-toolbar"><h1 class="page-toolbar__title">${label('menu')}</h1></div>
     <div class="app-page__body foto-aufgaben">
       <section class="page-section page-measure photo-fields" data-intake>
+        <label>${label('mode')}
+          <select class="form-input" data-mode>
+            <option value="single">${label('single')}</option>
+            <option value="list">${label('list')}</option>
+            <option value="photo">${label('photoOnly')}</option>
+          </select>
+        </label>
         <div class="photo-actions">
           <input type="file" accept="image/*" capture="environment" data-camera hidden>
           <input type="file" accept="image/*" data-gallery hidden>
@@ -62,16 +69,15 @@ export async function render(container, { signal }) {
         </div>
         <img class="photo-preview" alt="${label('imageAlt')}" hidden>
         <p role="status" data-ocr-status></p>
-        <label>${label('text')}
+        <label><span data-text-label>${label('text')}</span>
           <textarea class="form-input" rows="6" maxlength="${MAX_DESCRIPTION}" aria-describedby="foto-aufgaben-text-help"></textarea>
         </label>
         <p class="form-hint" id="foto-aufgaben-text-help">${label('textHelp')}</p>
-        <label>${label('mode')}
-          <select class="form-input" data-mode>
-            <option value="single">${label('single')}</option>
-            <option value="list">${label('list')}</option>
-          </select>
-        </label>
+        <div data-direct-assignee hidden>
+          <label>${label('assignee')}
+            <select class="form-input" data-person></select>
+          </label>
+        </div>
         <div class="photo-actions">
           <button type="button" class="btn btn--secondary" data-review>${label('review')}</button>
         </div>
@@ -104,6 +110,9 @@ export async function render(container, { signal }) {
   const text = intake.querySelector('textarea');
   const mode = find('[data-mode]');
   const review = find('[data-review]');
+  const person = find('[data-person]');
+  const personField = find('[data-direct-assignee]');
+  const textHelp = find('#foto-aufgaben-text-help');
   const reviewSection = find('[data-review-section]');
   const form = reviewSection.querySelector('form');
   const list = find('.photo-drafts');
@@ -167,20 +176,33 @@ export async function render(container, { signal }) {
   let nextNumber = 0;
   const rows = new Set();
   let users = [];
+  person.append(option('', tr('choosePerson')));
   const membersReady = api.get('/tasks/meta/options', { signal }).then((result) => {
-    if (!signal.aborted) users = result.users || [];
+    if (!signal.aborted) {
+      users = result.users || [];
+      person.append(...users.map((user) => option(user.id, user.display_name)));
+    }
   }).catch(() => {
     if (!signal.aborted) find('[data-members-status]').textContent = tr('noMembers');
   });
 
   function refreshControls() {
     take.disabled = choose.disabled = busy || saving;
-    recognize.disabled = busy || saving || !jpeg;
+    const direct = mode.value === 'photo';
+    recognize.hidden = direct;
+    recognize.disabled = direct || busy || saving || !jpeg;
+    personField.hidden = !direct;
+    person.disabled = busy || saving;
+    find('[data-text-label]').textContent = tr(direct ? 'photoText' : 'text');
+    textHelp.textContent = tr(direct ? 'photoTextHelp' : 'textHelp');
+    review.textContent = tr(direct ? 'createPhotoTask' : 'review');
     review.disabled = busy || saving;
     text.readOnly = busy || saving;
-    mode.disabled = saving;
+    mode.disabled = busy || saving;
     save.disabled = busy || saving || !Array.from(rows).some((row) => !row.done);
   }
+
+  on(mode, 'change', refreshControls);
 
   async function usePhoto(event) {
     const input = event.currentTarget;
@@ -221,7 +243,7 @@ export async function render(container, { signal }) {
   on(gallery, 'change', usePhoto);
 
   on(recognize, 'click', async () => {
-    if (!jpeg || busy || saving) return;
+    if (mode.value === 'photo' || !jpeg || busy || saving) return;
     busy = true;
     refreshControls();
     ocrStatus.textContent = tr('reading');
@@ -245,6 +267,14 @@ export async function render(container, { signal }) {
     }
   });
 
+  function attachmentProblem(photo, options) {
+    if (!mayUpload) return 'attachmentPermission';
+    if (!Array.isArray(options?.allowed_mime_types)) return 'attachmentOptions';
+    if (!options.allowed_mime_types.includes(photoMime(photo.file))) return 'attachmentFormat';
+    if (photo.file.size > options.max_file_size) return 'attachmentSize';
+    return null;
+  }
+
   function appendDraft(draft, photo, options) {
     list.insertAdjacentHTML('beforeend', draftMarkup);
     const fieldset = list.lastElementChild;
@@ -259,11 +289,7 @@ export async function render(container, { signal }) {
       const hint = fieldset.querySelector('[data-attachment-hint]');
       fieldset.querySelector('[data-attachment]').hidden = false;
       fieldset.querySelector('[data-attachment-name]').textContent = tr('attachPhoto', { name: photo.file.name });
-      let unavailable;
-      if (!mayUpload) unavailable = 'attachmentPermission';
-      else if (!Array.isArray(options?.allowed_mime_types)) unavailable = 'attachmentOptions';
-      else if (!options.allowed_mime_types.includes(photoMime(photo.file))) unavailable = 'attachmentFormat';
-      else if (photo.file.size > options.max_file_size) unavailable = 'attachmentSize';
+      const unavailable = attachmentProblem(photo, options);
       if (unavailable) {
         attachment.disabled = true;
         hint.textContent = tr(unavailable);
@@ -291,12 +317,17 @@ export async function render(container, { signal }) {
       refreshControls();
       nextFocus.focus();
     });
-    return title;
+    return row;
   }
 
   on(review, 'click', async () => {
     if (busy || saving) return;
-    const result = draftTasks(text.value, mode.value);
+    const direct = mode.value === 'photo';
+    if (direct && !selectedPhoto) {
+      ocrStatus.textContent = tr('choosePhotoFirst');
+      return;
+    }
+    const result = draftTasks(text.value, direct ? 'single' : mode.value);
     if (result.error) {
       ocrStatus.textContent = tr(result.error);
       return;
@@ -310,27 +341,50 @@ export async function render(container, { signal }) {
     refreshControls();
     const [options] = await Promise.all([selectedPhoto ? uploadOptions : null, membersReady]);
     if (signal.aborted) return;
-    const titles = result.drafts.map((draft) => appendDraft(draft, selectedPhoto, options));
+    if (direct) {
+      const problem = attachmentProblem(selectedPhoto, options);
+      if (problem || !users.some((user) => String(user.id) === person.value)) {
+        ocrStatus.textContent = tr(problem || 'choosePerson');
+        busy = false;
+        refreshControls();
+        return;
+      }
+    }
+    const added = result.drafts.map((draft) => appendDraft(draft, selectedPhoto, options));
+    if (direct) {
+      added[0].assignee.value = person.value;
+      added[0].attachment.checked = true;
+      added[0].requiresAttachment = true;
+      // Transfer ownership of the selected photo to the pending row.
+      // A second click must not create an identical task.
+      selectedPhoto = null;
+      jpeg = null;
+      preview.hidden = true;
+      preview.removeAttribute('src');
+    }
     text.value = '';
     ocrStatus.textContent = '';
     reviewSection.hidden = false;
     busy = false;
     refreshControls();
-    titles[0].focus();
+    if (direct) await saveRows(added);
+    else added[0].title.focus();
   });
 
   function lockRow(row, locked) {
     for (const field of [row.title, row.description, row.due, row.assignee, row.visibility, row.remove]) {
       field.disabled = locked || Boolean(row.taskId);
     }
-    row.attachment.disabled = locked || Boolean(row.taskId) || !row.canAttach;
+    row.attachment.disabled = locked || Boolean(row.taskId) || row.requiresAttachment || !row.canAttach;
   }
 
   on(form, 'submit', async (event) => {
     event.preventDefault();
-    if (saving || busy) return;
-    const pending = Array.from(rows).filter((row) => !row.done);
-    if (!pending.length) return;
+    await saveRows(Array.from(rows).filter((row) => !row.done));
+  });
+
+  async function saveRows(pending) {
+    if (saving || busy || !pending.length) return;
     const invalid = pending.find((row) => !row.attempt && !row.title.value.trim());
     if (invalid) {
       invalid.title.setCustomValidity(tr('invalidTitle'));
@@ -397,5 +451,5 @@ export async function render(container, { signal }) {
     const incomplete = Array.from(rows).some((row) => !row.done);
     const summary = incomplete ? (saved ? 'partial' : 'saveError') : 'saved';
     saveStatus.textContent = tr(summary, { count: saved });
-  });
+  }
 }

@@ -13,7 +13,7 @@
   "noText": "No text was found. Try better lighting and hold the camera square to the page.",
   "text": "Recognized or pasted text",
   "textHelp": "Correct the text here. In list mode, each non-empty line becomes one suggestion.",
-  "mode": "Split text",
+  "mode": "Creation mode",
   "single": "One task from all the text",
   "list": "One task per line",
   "review": "Create suggestions",
@@ -51,5 +51,11 @@
   "attachmentSize": "The original photo exceeds Yuvomi’s document size limit.",
   "attachmentFailed": "The task was saved. The photo could not be attached. Save again to retry the attachment.",
   "savedWithAttachment": "Saved with original photo",
-  "attachmentUploadTooLarge": "The task was saved. Yuvomi or its reverse proxy rejected the original photo as too large. You can retry the attachment after adjusting the upload limit."
+  "attachmentUploadTooLarge": "The task was saved. Yuvomi or its reverse proxy rejected the original photo as too large. You can retry the attachment after adjusting the upload limit.",
+  "photoOnly": "Photo and own text (no OCR)",
+  "photoText": "Task text",
+  "photoTextHelp": "The first line becomes the title. The original photo is attached automatically.",
+  "choosePhotoFirst": "Take a photo or choose an image first.",
+  "choosePerson": "Please select a person.",
+  "createPhotoTask": "Create task directly"
 }

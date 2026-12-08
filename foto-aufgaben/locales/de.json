@@ -13,7 +13,7 @@
   "noText": "Kein Text erkannt. Versuch es bei besserem Licht und halte die Kamera möglichst gerade.",
   "text": "Erkannter oder eingefügter Text",
   "textHelp": "Korrigiere den Text hier. Im Listenmodus wird aus jeder nicht leeren Zeile ein Vorschlag.",
-  "mode": "Aufteilung",
+  "mode": "Erstellungsart",
   "single": "Eine Aufgabe aus dem gesamten Text",
   "list": "Eine Aufgabe pro Zeile",
   "review": "Vorschläge erstellen",
@@ -51,5 +51,11 @@
   "attachmentSize": "Das Originalfoto überschreitet die Dateigrößengrenze für Yuvomi-Dokumente.",
   "attachmentFailed": "Die Aufgabe ist gespeichert. Das Foto konnte nicht angehängt werden. Speichere erneut, um den Anhang erneut zu versuchen.",
   "savedWithAttachment": "Mit Originalfoto gespeichert",
-  "attachmentUploadTooLarge": "Die Aufgabe ist gespeichert. Yuvomi oder der vorgeschaltete Proxy hat das Originalfoto als zu groß abgelehnt. Nach einer Anpassung des Upload-Limits kannst du den Anhang erneut speichern."
+  "attachmentUploadTooLarge": "Die Aufgabe ist gespeichert. Yuvomi oder der vorgeschaltete Proxy hat das Originalfoto als zu groß abgelehnt. Nach einer Anpassung des Upload-Limits kannst du den Anhang erneut speichern.",
+  "photoOnly": "Foto und eigener Text (ohne OCR)",
+  "photoText": "Aufgabentext",
+  "photoTextHelp": "Die erste Zeile wird zum Titel. Das Originalfoto wird automatisch angehängt.",
+  "choosePhotoFirst": "Nimm zuerst ein Foto auf oder wähle ein Bild.",
+  "choosePerson": "Bitte eine Person auswählen.",
+  "createPhotoTask": "Aufgabe direkt erstellen"
 }

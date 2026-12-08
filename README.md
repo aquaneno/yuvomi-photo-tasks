@@ -16,6 +16,10 @@ Ab Version **1.1.0** kannst du nach erfolgreichem Update den alten OCR-Container
 
 ## Bedienung
 
+Für eine Aufgabe ohne Texterkennung wähle **Foto und eigener Text (ohne OCR)** im Dropdown **Erstellungsart**. Fotografiere oder wähle ein Bild, gib den Aufgabentext ein, wähle die zuständige Person und tippe auf **Aufgabe direkt erstellen**. Das Originalfoto wird automatisch angehängt.
+
+Für Aufgaben mit Texterkennung:
+
 1. **Foto-Aufgaben** öffnen und **Foto aufnehmen** oder **Bild auswählen** wählen.
 2. **Text erkennen** antippen. Der Browser lädt das OCR-Modul und die Sprachmodelle vom eigenen Yuvomi-Server. Das erstmalige Laden kann bei einer langsamen Verbindung etwas dauern.
 3. Den Text korrigieren, eine Aufteilung wählen und **Vorschläge erstellen** antippen.
